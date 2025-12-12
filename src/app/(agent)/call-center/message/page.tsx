@@ -584,6 +584,7 @@ import ListingTabWhatsapps from "@/components/call-center-components/phone/Listi
 
 import OmniActiveList from "@/app/(agent)/call-center/message/omnichannel/omni-activelist"
 import OmniConversation from "@/app/(agent)/call-center/message/omnichannel/omni-conversation"
+import OmniLeadInfo from "./omnichannel/omni-leadinfo";
 
 export default function Phone() {
   const [activeId, setActiveId] = useState<string>("2");
@@ -871,35 +872,7 @@ export default function Phone() {
 
 
 
-  const ActiveAgentLeadData = {
-    "id": "l1",
-    "name": "Shubham Jain",
-    "initials": "SJ",
-    "email": "shubham.jain@gmail.com",
-    "phone": "+91 98765 43210",
-    "location": "Indore, India",
-    "joined": "15 Aug 2024",
-    "history": [
-      {
-        "title": "WhatsApp Inquiry",
-        "date": "10 Sep 2024",
-        "time": "11:20 AM"
-      },
-      {
-        "title": "Pricing Discussion",
-        "date": "12 Sep 2024",
-        "time": "04:45 PM"
-      },
-      {
-        "title": "Follow-up Call Scheduled",
-        "date": "14 Sep 2024",
-        "time": "02:00 PM"
-      }
-    ]
-  };
-
-
-
+ 
 
   return (
     // chat socket ::yaksh::
@@ -1280,102 +1253,11 @@ export default function Phone() {
 
         {/* RIGHT: Lead Info Section */}
         <div className="bg-white h-full overflow-y-auto px-6 py-6">
-          {ActiveAgentLeadData ? (
-            <>
-              {/* ---- TITLE ---- */}
-              <h2 className="text-lg font-semibold text-gray-900 mb-5">
-                Lead Information
-              </h2>
-              {/* ---- AVATAR / NAME ---- */}
-              <div className="flex flex-col items-center mb-6">
-                <div className="relative">
-                  <div className={`w-20 h-20 rounded-full ${active === "whatsapp"
-                    ? "bg-[#E3F5EA] text-green-600"
-                    : active === "instagram"
-                      ? "bg-[#F7E6EF] text-pink-400"
-                      : active === "facebook"
-                        ? "bg-[#E8F0FE] text-blue-600"
-                        : "bg-[#E8F0FE] text-sky-400"} flex items-center justify-center  text-xl font-bold`}>
-                    {ActiveAgentLeadData.initials}
-                  </div>
-                  {/* Platform badge */}
-                  {/* <span
-                      className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 text-sm"
-                      title={platformLead.platform}
-                    >
-                      {platformLead.platformIcon}
-                    </span> */}
-                </div>
-
-                <h3 className="mt-4 text-xl font-semibold text-gray-900">
-                  {ActiveAgentLeadData.name}
-                </h3>
-                <p className={`text-sm  ${active === "whatsapp"
-                  ? " text-green-600"
-                  : active === "instagram"
-                    ? " text-pink-400"
-                    : active === "facebook"
-                      ? " text-blue-600"
-                      : " text-sky-400"}`}>Online</p>
-              </div>
-              <hr className="my-4" />
-              {/* ---- DETAILS ---- */}
-              <div className="space-y-2 text-left text-gray-700">
-                <div className="flex gap-3 items-center">
-                  <span className="text-md">✉️</span>
-                  <span>{ActiveAgentLeadData.email}</span>
-                </div>
-
-                <div className="flex gap-3 items-center">
-                  <span className="text-md">📞</span>
-                  <span>{ActiveAgentLeadData.phone}</span>
-                </div>
-
-                <div className="flex gap-3 items-center">
-                  <span className="text-md">📍</span>
-                  <span>{ActiveAgentLeadData.location}</span>
-                </div>
-
-                <div className="flex gap-3 items-center">
-                  <span className="text-md">📅</span>
-                  <span>{ActiveAgentLeadData.joined}</span>
-                </div>
-              </div>
-              {/* ---- Conversation History ---- */}
-              <h2 className="text-lg font-semibold mt-8 mb-4">
-                Conversation History
-              </h2>
-              <div className="space-y-4">
-                {ActiveAgentLeadData.history.map((h, index) => (
-                  <div
-                    key={index}
-                    className="bg-gray-50 p-4 rounded-xl border text-left"
-                  >
-                    <p className="font-semibold">{h.title}</p>
-
-                    <div className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-                      <span>📆 {h.date}</span>
-                      <span>⏰ {h.time}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            /* ---- NO DATA FALLBACK ---- */
-            <div className="flex flex-col items-center justify-center text-center mt-20">
-              <div className="w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
-                <div className="w-10 h-10 rounded-full bg-gray-100"></div>
-              </div>
-              <h2 className="text-lg font-semibold text-gray-900 mb-2">
-                No lead information found
-              </h2>
-              <p className="text-sm text-gray-500 max-w-xs">
-                No more lead found from this campaign
-              </p>
-            </div>
-          )}
+         
+         <OmniLeadInfo  chatModeType={active}/>
         </div>
+
+        
       </div>
 
 

@@ -6,7 +6,7 @@ import FinishLead from "@/components/call-center-components/phone/FinishLead";
 
 /* ============================== LEAD INFORMATION TAB ============================== */
 
-const OmniLeadInfo = () => {
+const OmniLeadInfo = ({chatModeType}) => {
   const [isHangUp, setIsHangUp] = useState<boolean>(false);
   const isCallHangUp = useIsCallHangUp();
 
@@ -25,7 +25,7 @@ const OmniLeadInfo = () => {
           <FinishLead setIsHangUp={setIsHangUp} />
         </>
       ) : (
-        <LeadInformation setIsHangUp={setIsHangUp} />
+        <LeadInformation setIsHangUp={setIsHangUp} chatActive={chatModeType} />
       )}
     </>
   );

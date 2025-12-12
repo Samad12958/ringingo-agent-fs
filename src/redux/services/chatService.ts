@@ -25,6 +25,7 @@ export const activeUnreadChatListPost = (payload: any) => {
   return apiInstance.post(ACTIVE_UNREAD_CHAT_LIST, payload);
 };
 
+
 export const whatsAppMessagesListGet = (payload: any) => {
   return apiInstance.post(WHATS_APP_MESSAGE_LIST, payload);
 };

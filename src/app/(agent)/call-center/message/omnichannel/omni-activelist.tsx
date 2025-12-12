@@ -990,12 +990,7 @@ const OmniActiveList = ({
         {/* Empty state */}
         {!activeChatList?.length && !data?.length && !callQueueList?.length && (
           <div className="w-full h-full flex items-center justify-center">
-            <NoRecordFound
-              title="No Active Calls or Messages"
-              description={!selectedCampaign ? "Select campaign to view data" : ""}
-              topImageClass="p-0"
-              imageClass="!h-24 !w-24"
-            />
+            <p>No Active Messages</p>
           </div>
         )}
 
