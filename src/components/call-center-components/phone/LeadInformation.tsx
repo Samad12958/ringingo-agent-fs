@@ -326,6 +326,7 @@ const LeadInfo = ({ setIsHangUp, chatActive }: LeadInformationProps) => {
 
   const [data, setData] = useState<any>(null);
   const [editLead, setEditLead] = useState(false);
+  console.log("datadatadatadata", data);
 
   // ✅ Prevent duplicate API calls
   const hasFetchedLeads = useRef(false);

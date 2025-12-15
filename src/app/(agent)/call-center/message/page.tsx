@@ -549,7 +549,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import CrmInformation from "@/components/call-center-components/phone/CrmInformation";
+import CrmInformation from "@/components/call-center-components/phone/CrmInformation";
 import LeadInformationTab from "@/components/call-center-components/phone/LeadInformationTab";
+import ListingTab from "@/components/call-center-components/phone/ListingTab";
+import UnreadList from "@/components/call-center-components/phone/UnreadList";
+import WaitingCalls from "@/components/call-center-components/phone/WaitingCalls";
 import ListingTab from "@/components/call-center-components/phone/ListingTab";
 import UnreadList from "@/components/call-center-components/phone/UnreadList";
 import WaitingCalls from "@/components/call-center-components/phone/WaitingCalls";
@@ -592,6 +596,7 @@ export default function Phone() {
   const campaignFetched = useCampaignFetched();
   const campaignUpdated = useCampaignUpdated();
   const userEntry = useUserEntry();
+  console.log("userEntry", userEntry);
   console.log("userEntry", userEntry);
 
   const dispatch = useAppDispatch();
@@ -644,6 +649,11 @@ export default function Phone() {
                 dataType: "inbound",
               };
             })
+              return {
+                ...x,
+                dataType: "inbound",
+              };
+            })
             : [];
         let outboundData =
           res?.data?.outbound_campaign && res?.data?.outbound_campaign.length
@@ -653,10 +663,20 @@ export default function Phone() {
                 dataType: "outbound",
               };
             })
+              return {
+                ...x,
+                dataType: "outbound",
+              };
+            })
             : [];
         let blendedData =
           res?.data?.blended_campaign && res?.data?.blended_campaign.length
             ? res?.data?.blended_campaign.map((x: any) => {
+              return {
+                ...x,
+                dataType: "blended",
+              };
+            })
               return {
                 ...x,
                 dataType: "blended",
@@ -730,6 +750,8 @@ export default function Phone() {
               : result.data[0]?.campaign_type === "2"
                 ? "blended"
                 : "inbound"
+                ? "blended"
+                : "inbound"
           )
         );
         dispatch(onSelectCampaign(result.data[0].uuid));
@@ -787,6 +809,7 @@ export default function Phone() {
   // dispatch(onSetCampaignType("outbound"));
   // dispatch(onSelectCampaign("44fafdc6-5a87-47f3-8498-5656953cae6e"));
   const { user } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (selectedCampaign) {
@@ -797,6 +820,8 @@ export default function Phone() {
       dispatch(onUnSelectCampaign());
     }
   }, [selectedCampaign]);
+
+  const [active, setActive] = useState("whatsapp");
 
   const [active, setActive] = useState("whatsapp");
 
